@@ -1,0 +1,27 @@
+[package]
+name = "lookmi"
+version = "1.0.0"
+description = "Lookmi v1.0 — Windows Desktop Customizer"
+authors = ["Lookmi"]
+edition = "2021"
+
+[lib]
+name = "lookmi_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+winreg = "0.52"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
